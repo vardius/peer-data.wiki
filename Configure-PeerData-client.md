@@ -1,5 +1,3 @@
-## Configure PeerData client
-
 ### Set connection configuration
 ```javascript
 import PeerData from 'peer-data';
