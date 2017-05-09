@@ -1,6 +1,6 @@
 ### Override signaling
 
-Create custom signaling class remember to implement [Signaling](../src/app/signaling/signaling.ts) interface
+Create custom signaling class, remember to implement _Signaling_ interface
 
 ```javascript
 import PeerData from 'peer-data';
