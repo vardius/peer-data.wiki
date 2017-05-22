@@ -13,3 +13,8 @@ $ npm install peer-data
 ```
 
 [WebRTC Chat](https://github.com/Vardius/webrtc-chat) server-less example application.
+
+
+1. [Shared versus Many `RCTPeerConnection`](https://bloggeek.me/webrtc-rtcpeerconnection-one-per-stream/)
+
+*_PeerData_* runs multiple `RCTPeerConnection` - one per user. Why? Main reason because it is easier to manage participants. With multiple `RTCPeerConnection` we’ve got a lot more flexibility, since the sessions are independent – each encapsulated in its own `RTCPeerConnection`.
