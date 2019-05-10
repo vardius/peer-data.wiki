@@ -1,3 +1,4 @@
+## [The signaling server](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Signaling_and_video_calling#The_signaling_server)
 Signaling is the process of coordinating communication. In order for a WebRTC application to set up a 'call', its clients need to exchange information:
 
 - Session control messages used to open or close communication.
