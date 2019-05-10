@@ -1,6 +1,7 @@
+## [WebRTC (Web Real-Time Communications)](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API)
 WebRTC is designed to work peer-to-peer, so users can connect by the most direct route possible. However, WebRTC is built to cope with real-world networking: client applications need to traverse NAT gateways and firewalls, and peer to peer networking needs fallbacks in case direct connection fails. As part of this process, the WebRTC APIs use STUN servers to get the IP address of your computer, and TURN servers to function as relay servers in case peer-to-peer communication fails. (WebRTC in the real world explains in more detail.)
 
-`PeerData` example set up:
+Basic example:
 ```typescript
 import PeerData from 'peer-data';
 
@@ -10,34 +11,16 @@ const servers = {
   ]
 };
 
-//data channels configuration
-const constraints = {ordered: true};
-
-//passing configuration is optional
-const peerData = new PeerData(servers, constraints);
-
-//passing stream is optional, if passed will be shared between all peers in current room
-const room = peerData.connect('test-room', ourStream);
+const peerData = new PeerData(servers);
+const room = peerData.connect('test-room');
 
 //return promise witch when resolved will return participant object
 //you can catch errors here to know if the peer connection init failed
 room.on("participant", promise => {
     promise.then(participant => {
-
-      //this peer sent a message
-      participant.on("message", payload => {
-        console.log("message", payload);
-      });
-
       //this peer disconnected from room
       participant.on("disconnected", () => {
         console.log("disconnected");
-      });
-
-      //this peer shared a stream
-      participant.on("track", event => {
-        const stream = event.streams[0];
-        console.log("track", event, stream);
       });
 
       //here you can catch errors for ice candidates negotiation
@@ -50,19 +33,10 @@ room.on("participant", promise => {
         participant.renegotiate();
       });
 
-      //send only to participant
-      participant.send('Hi mate! this is private message.');
-
       //close connection, will dispatch disconnected event
       participant.close();
    });
 });
-
-//payload object can be everything
-const payload = {msg: "Hi there!", date: now()};
-
-//send to everybody in room
-room.send(payload);
 
 //exit room, will disconnect from all peers
 room.disconnect();
