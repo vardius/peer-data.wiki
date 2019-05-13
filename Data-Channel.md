@@ -20,16 +20,11 @@ const payload = {msg: "Hi there!", date: now()};
 //send to everybody in room
 room.send(payload);
 
-room.on("participant", promise => {
-    promise.then(participant => {
+room.on("participant", participant => {
+    //this peer sent a message
+    participant.on("message", payload => console.log("message", payload));
 
-      //this peer sent a message
-      participant.on("message", payload => {
-        console.log("message", payload);
-      });
-
-      //send only to participant
-      participant.send('Hi mate! this is private message.');
-   });
+    //send only to participant
+    participant.send('Hi mate! this is private message.');
 });
 ```
