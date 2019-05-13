@@ -12,6 +12,8 @@ const peerData = new PeerData(servers);
 const room = peerData.connect('test-room');
 
 room
+    // you can catch errors here to know if the peer connection init failed
+    .on("error", event => console.log(event));
     .on("participant", participant => {
       //here you can catch errors for ice candidates negotiation
       //and setting remote description (only for getting an answer)
@@ -22,7 +24,5 @@ room
         // You can renegotiate connection with peer by calling
         participant.renegotiate();
     })
-    // you can catch errors here to know if the peer connection init failed
-    .on("error", event => console.log(event));
 });
 ```
