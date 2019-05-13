@@ -20,14 +20,12 @@ function gotMedia (stream) {
     // passing stream is optional, if passed will be shared between all peers in current room
     const room = peerData.connect('test-room', stream);
 
-    room.on("participant", promise => {
-        promise.then(participant => {
-          //this peer shared a stream
-          participant.on("track", event => {
-            const stream = event.streams[0];
-            console.log("track", event, stream);
-          });
-       });
+    room.on("participant", participant => {
+        //this peer shared a stream
+        participant.on("track", event => {
+          const stream = event.streams[0];
+          console.log("track", event, stream);
+        });
     });
 }
 ```
