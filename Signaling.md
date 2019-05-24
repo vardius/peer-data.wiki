@@ -35,7 +35,7 @@ import { EventDispatcher } from 'peer-data';
 EventDispatcher.getInstance().register('send',onSend);
 
 onSend = (event: SignalingEvent) => {
- socket.emit('message', event);
+ socket.emit('message', event); // @TODO: implement your own logic
 }
 ```
 
@@ -44,7 +44,7 @@ Also channel has to listen to events passed from server and dispatch them to use
 ```typescript
 import { EventDispatcher } from 'peer-data';
 
-socket.on('message',onMessage);
+socket.on('message',onMessage); // @TODO: implement your own logic
 
 onMessage = (event: SignalingEvent) => {
   EventDispatcher.getInstance().dispatch(event.type, event);
