@@ -30,6 +30,8 @@ When writing custom signaling channel you have to listen to all `send` events on
 Check how is it done in the [SocketChannel](https://github.com/vardius/peer-data/blob/356008b0116a25ddac34a823ffac8ee1b07c72ec/src/app/SocketChannel.ts#L13) which passes all events to socket server.
 
 ```typescript
+import { EventDispatcher } from 'peer-data';
+
 EventDispatcher.getInstance().register('send',onSend);
 
 onSend = (event: SignalingEvent) => {
@@ -40,6 +42,8 @@ onSend = (event: SignalingEvent) => {
 Also channel has to listen to events passed from server and dispatch them to user's peer. This is done by [listening socket events](https://github.com/vardius/peer-data/blob/356008b0116a25ddac34a823ffac8ee1b07c72ec/src/app/SocketChannel.ts#L23) and passing them to the event dispatcher.
 
 ```typescript
+import { EventDispatcher } from 'peer-data';
+
 socket.on('message',onMessage);
 
 onMessage = (event: SignalingEvent) => {
